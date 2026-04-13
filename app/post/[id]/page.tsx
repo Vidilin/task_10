@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
 
 // Next.js автоматически передает params в компонент динамической страницы
 export default async function PostPage({ params }: { params: { id: string } }) {
@@ -11,7 +12,7 @@ export default async function PostPage({ params }: { params: { id: string } }) {
   });
 
   if (!response.ok) {
-    return <div className="text-center py-20">Пост не найден (404)</div>;
+    notFound();
   }
 
   const post: Post = await response.json();
